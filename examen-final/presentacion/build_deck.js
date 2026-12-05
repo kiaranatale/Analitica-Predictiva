@@ -76,8 +76,8 @@ const num = (n) => n.toLocaleString("es-AR");
 
   // 3 · Producción
   s = slide("Cómo funcionaría en producción",
-    "(1:00) Cuatro pasos. Insisto en que el modelo prioriza, no decide: la decisión de compra la toma el equipo con inspección y negociación. El reentrenamiento es simple porque los scrapers y los scripts ya existen.");
-  const steps = [["1", "Input", "Datos de la publicación: superficie, ambientes, amenities y dirección geocodificada."], ["2", "Modelo", "Promedio de XGBoost y LightGBM: devuelve el precio esperado en USD."], ["3", "Output", "Brecha entre precio publicado y esperado; lista ordenada de candidatas a revisar."], ["4", "Reentrenamiento", "Se vuelve a scrapear y a correr train_model.py; el modelo se reemplaza."]];
+    "(1:00) Cuatro pasos: el analista carga el inmueble, el modelo lo tasa, y se marca como candidata solo si la brecha con el precio publicado supera el margen de error del modelo (~20%, donde caen 2 de cada 3 predicciones). Insisto en que el modelo prioriza, no decide: la decisión de compra la toma el equipo con inspección y negociación. El reentrenamiento es simple porque los scrapers y los scripts ya existen.");
+  const steps = [["1", "Input", "El analista carga los datos del inmueble: superficie, ambientes, amenities y dirección."], ["2", "Modelo", "Promedio de XGBoost y LightGBM: devuelve el precio esperado en USD."], ["3", "Output", "Precio esperado y brecha vs. publicado. Se marca solo si supera ~20 %, el margen del modelo."], ["4", "Reentrenamiento", "Se vuelve a scrapear y a correr train_model.py; el modelo se reemplaza."]];
   steps.forEach(([n, h, t], i) => {
     const x = 0.6 + i * 3.1;
     card(s, x, 1.8, 2.85, 2.55);
@@ -201,13 +201,13 @@ const num = (n) => n.toLocaleString("es-AR");
 
   // 12 · Limitaciones y mejoras
   s = slide("Limitaciones y qué mejoraríamos",
-    "(1:15) Dónde falla: en las propiedades más caras el error mediano es 17%, contra 12 a 14% en el resto, porque hay menos ejemplos y más heterogeneidad. Con más tiempo o recursos: precio de cierre en lugar del publicado, más datos y repetidos en el tiempo, features que hoy no tengo como estado de conservación, fotos y texto, e intervalos de predicción para saber cuándo desconfiar.");
+    "(1:15) Dónde falla: en las propiedades más caras el error mediano es 17%, contra 12 a 14% en el resto, porque hay menos ejemplos y más heterogeneidad. Con más tiempo o recursos: precio de cierre en lugar del publicado, más datos y repetidos en el tiempo, features que hoy no tengo como estado de conservación, fotos y texto, e intervalos de predicción para saber cuándo desconfiar. Y una capa de perfil de inversor, con reglas de presupuesto, zona y riesgo sobre la tasación; hoy no tenemos datos de inversores ni de retorno, por eso el modelo no recomienda comprar.");
   await img(s, "f7_error_segmento.png", 0.6, 1.7, 6.2, 2.7, "Error porcentual mediano por cuartil de precio y tipología");
   txt(s, [{ text: "Dónde falla. ", options: { bold: true } }, { text: "En las propiedades más caras el error mediano llega a 17,3 %, contra 12–14 % en el resto: hay menos ejemplos y más heterogeneidad." }], { x: 0.6, y: 4.7, w: 6.2, h: 1.2, fontSize: 15 });
   txt(s, "Con 3.510 propiedades y un solo corte, el techo del modelo lo marcan los datos más que el algoritmo.", { x: 0.6, y: 6.0, w: 6.2, h: 0.8, fontSize: 14, color: GREY });
   kicker(s, "CON MÁS TIEMPO O RECURSOS", 7.3, 1.8, 5);
-  [["Precio de cierre", "en vez del precio publicado."], ["Más datos en el tiempo", "otros portales y relevamientos periódicos; validar por fecha."], ["Features nuevas", "estado de conservación, piso, fotos y texto de la descripción."], ["Intervalos de predicción", "para saber en qué publicaciones no confiar."]].forEach(([h, t], i) => {
-    const y = 2.25 + i * 1.12;
+  [["Precio de cierre", "en vez del precio publicado."], ["Más datos en el tiempo", "otros portales y relevamientos periódicos; validar por fecha."], ["Features nuevas", "estado de conservación, piso, fotos y texto de la descripción."], ["Intervalos de predicción", "para saber en qué publicaciones no confiar."], ["Perfil de inversor", "reglas (presupuesto, zona, riesgo) sobre la tasación; no es parte del modelo."]].forEach(([h, t], i) => {
+    const y = 2.25 + i * 0.95;
     s.addShape(pres.shapes.OVAL, { x: 7.3, y: y + 0.05, w: 0.45, h: 0.45, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
     txt(s, String(i + 1), { x: 7.3, y: y + 0.05, w: 0.45, h: 0.45, fontSize: 14, bold: true, color: WHITE, align: "center", valign: "middle" });
     txt(s, h, { x: 8.0, y, w: 4.7, h: 0.35, fontSize: 16, bold: true, color: NAVY });
