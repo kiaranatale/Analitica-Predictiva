@@ -23,6 +23,10 @@ python make_split.py     # genera data/train.csv y data/test.csv (una vez)
 python train_model.py    # entrena y guarda models/final_model.joblib
 python predict.py        # aplica el modelo a data/test.csv -> data/predicciones_test.csv
 ```
-`select_models.py` (comparación de modelos con CV agrupada → `resultados_seleccion.csv`) y `tune.py` (búsqueda aleatoria)
-documentan la selección; no hacen falta para reproducir el modelo final.
+## Entregables
+- **Presentación:** `presentacion/Presentacion_Examen_Final.pptx` (y `.pdf`), 13 slides + 4 de anexo, con notas del orador. Se regenera con `node presentacion/build_deck.js`.
+- **Entrenamiento:** `train_model.py` · **Aplicación al test:** `predict.py` · utilidades comunes en `common.py`.
+- **Respaldo:** `select_models.py` (comparación de modelos con CV agrupada → `resultados_seleccion.csv`), `tune.py` (búsqueda aleatoria),
+`ablacion_ubicacion.py` (aporte de la ubicación) y `make_figures.py` (figuras en `figuras/`).
+No hacen falta para reproducir el modelo final.
 `models/` está en el `.gitignore` del repo: el modelo se regenera con `train_model.py`.
