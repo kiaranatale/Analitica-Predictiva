@@ -1,0 +1,52 @@
+{
+  "cv_final": {
+    "R2_log": 0.861,
+    "MAPE_pct": 18.6,
+    "MAE_USD": 29226
+  },
+  "n_train": 2805,
+  "n_test": 705,
+  "corr_log_sup_log_precio": 0.794,
+  "pm2_comuna_min": [
+    8,
+    1077
+  ],
+  "pm2_comuna_max": [
+    14,
+    3022
+  ],
+  "pct_pred_dentro_20": 67.5,
+  "mediana_precio_train": 130000,
+  "media_precio_train": 164006,
+  "grupos_shap_pct": {
+    "Tipo y estado de la unidad": 3.8,
+    "Fuente de publicación": 4.6,
+    "Amenities": 22.3,
+    "Ubicación y entorno": 23.8,
+    "Tamaño y ambientes": 45.6
+  },
+  "top_vars": {
+    "Índice de amenities": 0.0274,
+    "Longitud": 0.0316,
+    "fuente_argenprop": 0.0326,
+    "log superficie": 0.0349,
+    "Cochera": 0.038,
+    "Pileta": 0.0404,
+    "Balcón": 0.0432,
+    "Latitud": 0.1058,
+    "Superficie cubierta": 0.1103,
+    "Superficie total": 0.2402
+  },
+  "ape_mediano_cuartil": {
+    "Q1 (más baratas)": 13.6,
+    "Q2": 11.8,
+    "Q3": 12.4,
+    "Q4 (más caras)": 17.3
+  },
+  "ape_mediano_tipologia": {
+    "monoamb": 9.9,
+    "2A": 14.0,
+    "3A": 13.4,
+    "4+A": 14.8
+  }
+}
