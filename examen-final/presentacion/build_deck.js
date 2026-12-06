@@ -107,7 +107,7 @@ const num = (n) => n.toLocaleString("es-AR");
     txt(s, d, { x: 3.4, y: y + 0.56, w: 3.7, h: 0.5, fontSize: 12, color: GREY });
   });
   kicker(s, "LÍMITES DE LA INFORMACIÓN", 7.8, 1.8, 5);
-  [["Precio publicado, no de cierre", "El cierre es ~4,9 % menor en promedio."], ["Un solo corte en el tiempo", "Sin historia ni estacionalidad."], ["~10 % sin geocodificar", "Sin comuna ni distancias; el modelo los tolera."], ["Sin estado de conservación", "Calidad de terminaciones y piso no están."]].forEach(([h, t], i) => {
+  [["Precio publicado, no de cierre", "El cierre es ~4,9 % menor en promedio."], ["Un solo corte en el tiempo (2026)", "Sin historia ni estacionalidad."], ["~10 % sin geocodificar", "Sin comuna ni distancias; el modelo los tolera."], ["Sin estado de conservación", "Calidad de terminaciones y piso no están."]].forEach(([h, t], i) => {
     const y = 2.25 + i * 1.12;
     txt(s, h, { x: 7.8, y, w: 4.9, h: 0.35, fontSize: 16, bold: true, color: NAVY });
     txt(s, t, { x: 7.8, y: y + 0.38, w: 4.9, h: 0.6, fontSize: 14, color: GREY });
