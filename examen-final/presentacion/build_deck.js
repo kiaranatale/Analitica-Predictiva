@@ -62,7 +62,7 @@ const num = (n) => n.toLocaleString("es-AR");
 
   // 2 · Caso de negocio
   s = slide("Un fondo necesita saber cuánto vale lo que compra",
-    "(1:15) Contexto: parto del TP de Analítica Descriptiva, donde el cliente es un fondo que evalúa muchas propiedades a la vez. El modelo no decide la compra: ordena qué publicaciones vale la pena mirar primero. Unidad = una publicación; target = precio publicado en USD; todas las features están disponibles al momento de publicar.");
+    "(1:15) Contexto: el cliente es un fondo que evalúa muchas propiedades a la vez. El modelo no decide la compra: ordena qué publicaciones vale la pena mirar primero. Unidad = una publicación; target = precio publicado en USD; todas las features están disponibles al momento de publicar.");
   txt(s, [{ text: "El problema. ", options: { bold: true } }, { text: "El fondo evalúa muchas propiedades a la vez y necesita un criterio replicable y comparable entre activos para saber si un precio publicado es alto o bajo." }], { x: 0.6, y: 1.8, w: 6.0, h: 1.9, fontSize: 18 });
   txt(s, [{ text: "La propuesta. ", options: { bold: true } }, { text: "Un modelo que estima el precio esperado de cada publicación a partir de sus características. Si el precio publicado está claramente por debajo del esperado, la propiedad pasa a la lista de candidatas a revisar." }], { x: 0.6, y: 3.9, w: 6.0, h: 2.6, fontSize: 18 });
   [["UNIDAD OBSERVACIONAL", "Una publicación de departamento en venta en CABA (Argenprop y Remax)."],
@@ -98,7 +98,7 @@ const num = (n) => n.toLocaleString("es-AR");
 
   // 4 · Dataset
   s = slide("3.868 publicaciones, 3.510 listas para modelar",
-    "(1:30) El dataset sale del pipeline del TP descriptivo: scraping de Argenprop y Remax, geocodificado con el callejero oficial y enriquecido con delitos, subte, parques y Censo 2022. Saqué los duplicados entre portales y las superficies absurdas, y excluí el 1% más caro (p99). Dejé 20% como test, agrupado por propiedad. Las limitaciones importan: es precio publicado, un solo corte en el tiempo, y alrededor de 10% sin geocodificar.");
+    "(1:30) El dataset sale de un pipeline propio: scraping de Argenprop y Remax, geocodificado con el callejero oficial y enriquecido con delitos, subte, parques y Censo 2022. Saqué los duplicados entre portales y las superficies absurdas, y excluí el 1% más caro (p99). Dejé 20% como test, agrupado por propiedad. Las limitaciones importan: es precio publicado, un solo corte en el tiempo, y alrededor de 10% sin geocodificar.");
   [[num(3868), "publicaciones de venta", "Argenprop 1.936 · Remax 1.932 · 91 columnas con features"], [num(3551), "sin duplicados entre portales", "se descartan 317 publicaciones repetidas"], [num(3510), "tras filtros de calidad", "superficie > 10 m² y precio hasta el percentil 99"], ["2.805 / 705", "train / test (80 / 20)", "partición agrupada por propiedad"]].forEach(([n, l, d], i) => {
     const y = 1.75 + i * 1.28;
     card(s, 0.6, y, 6.7, 1.12);
@@ -107,7 +107,7 @@ const num = (n) => n.toLocaleString("es-AR");
     txt(s, d, { x: 3.4, y: y + 0.56, w: 3.7, h: 0.5, fontSize: 12, color: GREY });
   });
   kicker(s, "LÍMITES DE LA INFORMACIÓN", 7.8, 1.8, 5);
-  [["Precio publicado, no de cierre", "El cierre es ~4,9 % menor en promedio (dato del TP descriptivo)."], ["Un solo corte en el tiempo (2025)", "Sin historia ni estacionalidad."], ["~10 % sin geocodificar", "Sin comuna ni distancias; el modelo los tolera."], ["Sin estado de conservación", "Calidad de terminaciones y piso no están."]].forEach(([h, t], i) => {
+  [["Precio publicado, no de cierre", "El cierre es ~4,9 % menor en promedio."], ["Un solo corte en el tiempo (2025)", "Sin historia ni estacionalidad."], ["~10 % sin geocodificar", "Sin comuna ni distancias; el modelo los tolera."], ["Sin estado de conservación", "Calidad de terminaciones y piso no están."]].forEach(([h, t], i) => {
     const y = 2.25 + i * 1.12;
     txt(s, h, { x: 7.8, y, w: 4.9, h: 0.35, fontSize: 16, bold: true, color: NAVY });
     txt(s, t, { x: 7.8, y: y + 0.38, w: 4.9, h: 0.6, fontSize: 14, color: GREY });
