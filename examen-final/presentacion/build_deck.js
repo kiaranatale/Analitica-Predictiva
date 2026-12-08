@@ -163,14 +163,17 @@ const num = (n) => n.toLocaleString("es-AR");
 
   // 9 · Modelos
   s = slide("Probamos varios modelos: ganan los boosting",
-    "(1:30) Probé 8 modelos con la misma validación cruzada; acá muestro los principales y la tabla completa está en el Anexo A. Baseline: mediana de USD por m² por comuna y tipología, que ya da 27,3% de error en CV. Random Forest, que promedia muchos árboles independientes, baja a 20,7, y los boosting (XGBoost, CatBoost y LightGBM) a 18,5 o 19. La búsqueda aleatoria de hiperparámetros, 30 iteraciones por modelo, no mejoró nada: el techo está en los datos y las features, no en el tuning. Las diferencias entre los mejores son de décimas; elegí XGBoost más LightGBM por simplicidad, porque comparten matriz de features y se entregan fácil.");
-  await img(s, "f4b_modelos_principales.png", 0.6, 1.75, 7.6, 4.2, "MAPE en validación cruzada por modelo");
-  [["27,3 %", "baseline: mediana de USD/m² por comuna y tipología"], ["20,7 %", "Random Forest: muchos árboles que votan"], ["18,5 %", "mejores boosting; el tuning no los mejoró"]].forEach(([n, l], i) => {
-    const y = 1.85 + i * 1.5;
-    txt(s, n, { x: 8.7, y, w: 4.0, h: 0.7, fontFace: HEAD, fontSize: 32, bold: true, color: i === 2 ? ORANGE : NAVY });
-    txt(s, l, { x: 8.7, y: y + 0.7, w: 4.0, h: 0.6, fontSize: 14, color: GREY });
-  });
-  txt(s, "En naranja, los dos modelos del promedio final. Entre los mejores, las diferencias son de décimas. Otros modelos probados: Anexo A.", { x: 8.7, y: 6.1, w: 4.0, h: 0.7, fontSize: 12, color: GREY });
+    "(1:30) Probé 8 modelos con la misma validación cruzada; acá muestro los principales y la tabla completa está en el Anexo A. Baseline: mediana de USD por m² por comuna y tipología, que ya da 27,3% de error en CV. Los modelos de boosting (XGBoost, CatBoost y LightGBM) bajan a 18,5 o 19. La búsqueda aleatoria de hiperparámetros, 30 iteraciones por modelo, no mejoró nada: el techo está en los datos y las features, no en el tuning. Las diferencias entre los mejores son de décimas; elegí XGBoost más LightGBM por simplicidad, porque comparten matriz de features y se entregan fácil.");
+  card(s, 0.9, 2.0, 4.9, 3.2);
+  kicker(s, "BASELINE", 1.3, 2.3, 4);
+  txt(s, "27,3 %", { x: 1.3, y: 2.9, w: 4.1, h: 1.2, fontFace: HEAD, fontSize: 60, bold: true, color: NAVY });
+  txt(s, "regla simple: mediana de USD/m² por comuna y tipología", { x: 1.3, y: 4.3, w: 4.1, h: 0.7, fontSize: 15, color: GREY });
+  txt(s, "›", { x: 5.9, y: 3.1, w: 1.5, h: 1.0, fontSize: 54, color: GREY, align: "center", valign: "middle" });
+  card(s, 7.5, 2.0, 4.9, 3.2, "FFF1E8");
+  kicker(s, "MEJORES MODELOS (BOOSTING)", 7.9, 2.3, 4.4);
+  txt(s, "18,5 %", { x: 7.9, y: 2.9, w: 4.1, h: 1.2, fontFace: HEAD, fontSize: 60, bold: true, color: ORANGE });
+  txt(s, "XGBoost y CatBoost (LightGBM, 18,8 %); el tuning no los mejoró", { x: 7.9, y: 4.3, w: 4.1, h: 0.7, fontSize: 15, color: GREY });
+  txt(s, "Error porcentual medio (MAPE) en validación cruzada de 5 folds. Otros modelos probados: Anexo A.", { x: 0.9, y: 5.7, w: 11.5, h: 0.5, fontSize: 13, color: GREY });
 
   // 10 · Modelo final
   s = slide("Modelo final: XGBoost + LightGBM promediados",
