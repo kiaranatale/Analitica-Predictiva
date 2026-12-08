@@ -114,7 +114,7 @@ const num = (n) => n.toLocaleString("es-AR");
   });
 
   // 5 · EDA precio
-  s = slide("El precio tiene cola larga: modelamos en escala log",
+  s = slide("El precio tiene cola larga: modelo en escala log",
     "(1:00) La media (164 mil) está muy por encima de la mediana (130 mil): pocas propiedades muy caras. En escala log la distribución es casi simétrica, y además un error porcentual es lo natural para precios. Por eso el target es log(precio).");
   await img(s, "f1_distribucion_precio.png", 0.6, 1.8, 8.4, 4.6, "Histogramas del precio en escala original y logarítmica");
   [[`${num(Math.round(M.mediana_precio_train / 1000))} mil`, "USD · mediana del precio"], [`${num(Math.round(M.media_precio_train / 1000))} mil`, "USD · media del precio"]].forEach(([n, l], i) => {
@@ -142,7 +142,7 @@ const num = (n) => n.toLocaleString("es-AR");
   txt(s, "Se filtran superficies de 10 m² o menos (posibles errores de carga).", { x: 8.2, y: 5.2, w: 4.5, h: 0.9, fontSize: 14, color: GREY });
 
   // 8 · Evaluación
-  s = slide("Cómo medimos: error porcentual y partición agrupada",
+  s = slide("Cómo mido: error porcentual y partición agrupada",
     "(1:15) Métrica principal: MAPE, porque un error de 30 mil USD pesa muy distinto en una propiedad de 60 mil que en una de 300 mil. Reporto MAE y R² sobre log como complementarias. La partición es agrupada por dirección y superficie: una misma propiedad publicada en dos portales nunca cae a ambos lados. El test se toca una sola vez.");
   kicker(s, "MÉTRICAS", 0.6, 1.8, 4);
   [["MAPE", "Error porcentual medio. Se entiende en negocio y no depende del nivel de precios."], ["MAE en USD", "Cuántos dólares se equivoca en promedio."], ["R² sobre log(precio)", "Qué parte de la variación explica el modelo."]].forEach(([h, t], i) => {
@@ -189,7 +189,7 @@ const num = (n) => n.toLocaleString("es-AR");
   });
 
   // 12 · Limitaciones y mejoras
-  s = slide("Limitaciones y qué mejoraríamos",
+  s = slide("Limitaciones y mejoras",
     "(1:15) Dónde falla: en las propiedades más caras el error mediano es 17%, contra 12 a 14% en el resto, porque hay menos ejemplos y más heterogeneidad. Con más tiempo o recursos: precio de cierre en lugar del publicado, más datos y repetidos en el tiempo, features que hoy no tengo como estado de conservación, fotos y texto, e intervalos de predicción para saber cuándo desconfiar. Y una capa de perfil de inversor, con reglas de presupuesto, zona y riesgo sobre la tasación; hoy no tenemos datos de inversores ni de retorno, por eso el modelo no recomienda comprar.");
   await img(s, "f7_error_segmento.png", 0.6, 1.7, 6.2, 2.7, "Error porcentual mediano por cuartil de precio y tipología");
   txt(s, [{ text: "Dónde falla. ", options: { bold: true } }, { text: "En las propiedades más caras el error mediano llega a 17,3 %, contra 12–14 % en el resto: hay menos ejemplos y más heterogeneidad." }], { x: 0.6, y: 4.7, w: 6.2, h: 1.2, fontSize: 15 });
