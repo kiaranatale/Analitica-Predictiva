@@ -161,23 +161,9 @@ const num = (n) => n.toLocaleString("es-AR");
   txt(s, [{ text: "Agrupada por propiedad", options: { bold: true, breakLine: true } }, { text: "Una misma propiedad publicada en dos portales nunca queda en train y test a la vez.", options: { color: GREY } }], { x: 6.6, y: 4.5, w: 6.1, h: 1.2, fontSize: 15 });
   txt(s, [{ text: "Robustez", options: { bold: true, breakLine: true } }, { text: "Agrupando por comuna (zona nunca vista) el MAPE sube de 18,6 % a 23,6 %.", options: { color: GREY } }], { x: 6.6, y: 5.75, w: 6.1, h: 1.0, fontSize: 15 });
 
-  // 9 · Modelos
-  s = slide("Probamos varios modelos: ganan los boosting",
-    "(1:30) Probé 8 modelos con la misma validación cruzada; acá muestro los principales y la tabla completa está en el Anexo A. Baseline: mediana de USD por m² por comuna y tipología, que ya da 27,3% de error en CV. Los modelos de boosting (XGBoost, CatBoost y LightGBM) bajan a 18,5 o 19. La búsqueda aleatoria de hiperparámetros, 30 iteraciones por modelo, no mejoró nada: el techo está en los datos y las features, no en el tuning. Las diferencias entre los mejores son de décimas; elegí XGBoost más LightGBM por simplicidad, porque comparten matriz de features y se entregan fácil.");
-  card(s, 0.9, 2.0, 4.9, 3.2);
-  kicker(s, "BASELINE", 1.3, 2.3, 4);
-  txt(s, "27,3 %", { x: 1.3, y: 2.9, w: 4.1, h: 1.2, fontFace: HEAD, fontSize: 60, bold: true, color: NAVY });
-  txt(s, "regla simple: mediana de USD/m² por comuna y tipología", { x: 1.3, y: 4.3, w: 4.1, h: 0.7, fontSize: 15, color: GREY });
-  txt(s, "›", { x: 5.9, y: 3.1, w: 1.5, h: 1.0, fontSize: 54, color: GREY, align: "center", valign: "middle" });
-  card(s, 7.5, 2.0, 4.9, 3.2, "FFF1E8");
-  kicker(s, "MEJORES MODELOS (BOOSTING)", 7.9, 2.3, 4.4);
-  txt(s, "18,5 %", { x: 7.9, y: 2.9, w: 4.1, h: 1.2, fontFace: HEAD, fontSize: 60, bold: true, color: ORANGE });
-  txt(s, "XGBoost y CatBoost (LightGBM, 18,8 %); el tuning no los mejoró", { x: 7.9, y: 4.3, w: 4.1, h: 0.7, fontSize: 15, color: GREY });
-  txt(s, "Error porcentual medio (MAPE) en validación cruzada de 5 folds. Otros modelos probados: Anexo A.", { x: 0.9, y: 5.7, w: 11.5, h: 0.5, fontSize: 13, color: GREY });
-
   // 10 · Modelo final
   s = slide("Modelo final: XGBoost + LightGBM promediados",
-    "(1:30) El modelo final promedia las predicciones de log-precio de XGBoost y LightGBM, con 51 variables, entrenado sobre 2.805 propiedades. En test, 705 propiedades que nunca vio: MAPE 17,5%, contra 25,2% del baseline; el MAE baja de casi 42 mil a 31 mil dólares. Dos de cada tres predicciones caen dentro de más/menos 20% del precio real. El resultado en test es consistente con la CV (18,6%), lo que indica que no hay sobreajuste.");
+    "(2:15) Antes de mostrar el resultado, cómo llegué a este modelo: comparé varios modelos con la misma validación cruzada sobre el 80%. El baseline, una regla simple de mediana de USD por m² por comuna y tipología, dio 27,3% de error; los boosting, XGBoost y LightGBM entre otros, bajaron a 18,5 y 18,8%; el ajuste fino de hiperparámetros no mejoró nada, y la tabla completa está en el Anexo A. El modelo final promedia las predicciones de log-precio de XGBoost y LightGBM, con 51 variables, entrenado sobre 2.805 propiedades. En test, 705 propiedades que nunca vio: MAPE 17,5%, contra 25,2% del baseline; el MAE baja de casi 42 mil a 31 mil dólares. Dos de cada tres predicciones caen dentro de más/menos 20% del precio real. El resultado en test es consistente con la CV (18,6%), lo que indica que no hay sobreajuste.");
   await img(s, "f5_predicho_vs_real.png", 0.6, 1.65, 5.6, 5.2, "Precio predicho contra precio real en test");
   const hdr = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, fontSize: 13, align: "center", valign: "middle" } });
   const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 14, align: "center", valign: "middle", color: INK }, o) });
