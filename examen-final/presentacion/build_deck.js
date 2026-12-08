@@ -188,19 +188,16 @@ const num = (n) => n.toLocaleString("es-AR");
     txt(s, t, { x: x + 1.3, y: 5.85, w: 2.6, h: 0.9, fontSize: 13, color: GREY, valign: "middle" });
   });
 
-  // 12 · Limitaciones y mejoras
+  // 11 · Limitaciones y mejoras
   s = slide("Limitaciones y mejoras",
     "(1:15) Dónde falla: en las propiedades más caras el error mediano es 17%, contra 12 a 14% en el resto, porque hay menos ejemplos y más heterogeneidad. Con más tiempo o recursos: precio de cierre en lugar del publicado, más datos y repetidos en el tiempo, features que hoy no tengo como estado de conservación, fotos y texto, e intervalos de predicción para saber cuándo desconfiar. Y una capa de perfil de inversor, con reglas de presupuesto, zona y riesgo sobre la tasación; hoy no tenemos datos de inversores ni de retorno, por eso el modelo no recomienda comprar.");
-  await img(s, "f7_error_segmento.png", 0.6, 1.7, 6.2, 2.7, "Error porcentual mediano por cuartil de precio y tipología");
-  txt(s, [{ text: "Dónde falla. ", options: { bold: true } }, { text: "En las propiedades más caras el error mediano llega a 17,3 %, contra 12–14 % en el resto: hay menos ejemplos y más heterogeneidad." }], { x: 0.6, y: 4.7, w: 6.2, h: 1.2, fontSize: 15 });
-  txt(s, "Con 3.510 propiedades y un solo corte, el techo del modelo lo marcan los datos más que el algoritmo.", { x: 0.6, y: 6.0, w: 6.2, h: 0.8, fontSize: 14, color: GREY });
-  kicker(s, "CON MÁS TIEMPO O RECURSOS", 7.3, 1.8, 5);
+  kicker(s, "CON MÁS TIEMPO O RECURSOS", 0.9, 1.8, 8);
   [["Precio de cierre", "en vez del precio publicado."], ["Más datos en el tiempo", "otros portales y relevamientos periódicos; validar por fecha."], ["Features nuevas", "estado de conservación, piso, fotos y texto de la descripción."], ["Intervalos de predicción", "para saber en qué publicaciones no confiar."], ["Perfil de inversor", "reglas (presupuesto, zona, riesgo) sobre la tasación; no es parte del modelo."]].forEach(([h, t], i) => {
-    const y = 2.25 + i * 0.95;
-    s.addShape(pres.shapes.OVAL, { x: 7.3, y: y + 0.05, w: 0.45, h: 0.45, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
-    txt(s, String(i + 1), { x: 7.3, y: y + 0.05, w: 0.45, h: 0.45, fontSize: 14, bold: true, color: WHITE, align: "center", valign: "middle" });
-    txt(s, h, { x: 8.0, y, w: 4.7, h: 0.35, fontSize: 16, bold: true, color: NAVY });
-    txt(s, t, { x: 8.0, y: y + 0.38, w: 4.7, h: 0.65, fontSize: 14, color: GREY });
+    const y = 2.3 + i * 0.95;
+    s.addShape(pres.shapes.OVAL, { x: 0.9, y: y + 0.05, w: 0.5, h: 0.5, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
+    txt(s, String(i + 1), { x: 0.9, y: y + 0.05, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: WHITE, align: "center", valign: "middle" });
+    txt(s, h, { x: 1.7, y, w: 10.5, h: 0.4, fontSize: 19, bold: true, color: NAVY });
+    txt(s, t, { x: 1.7, y: y + 0.4, w: 10.5, h: 0.45, fontSize: 16, color: GREY });
   });
 
   // 13 · Conclusiones
