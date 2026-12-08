@@ -162,15 +162,15 @@ const num = (n) => n.toLocaleString("es-AR");
   txt(s, [{ text: "Robustez", options: { bold: true, breakLine: true } }, { text: "Agrupando por comuna (zona nunca vista) el MAPE sube de 18,6 % a 23,6 %.", options: { color: GREY } }], { x: 6.6, y: 5.75, w: 6.1, h: 1.0, fontSize: 15 });
 
   // 9 · Modelos
-  s = slide("Probamos 8 modelos: ganan los boosting",
-    "(1:30) Baseline: mediana de USD por m² por comuna y tipología, que ya da 27,3% de error en CV. Ridge baja a 22,7, los bosques a 20,7 y los boosting a 18,5 o 19. La búsqueda aleatoria de hiperparámetros, 30 iteraciones por modelo, no mejoró nada: el techo está en los datos y las features, no en el tuning. Las diferencias entre los mejores son de décimas; elegí XGBoost más LightGBM por simplicidad, porque comparten matriz de features y se entregan fácil.");
-  await img(s, "f4_comparacion_modelos.png", 0.6, 1.75, 7.6, 4.9, "MAPE en validación cruzada por modelo");
-  [["27,3 %", "baseline: mediana de USD/m² por comuna y tipología"], ["22,7 %", "Ridge: lineal con todas las variables"], ["18,5 %", "mejores boosting; el tuning no los mejoró"]].forEach(([n, l], i) => {
+  s = slide("Probamos varios modelos: ganan los boosting",
+    "(1:30) Probé 8 modelos con la misma validación cruzada; acá muestro los principales y la tabla completa está en el Anexo A. Baseline: mediana de USD por m² por comuna y tipología, que ya da 27,3% de error en CV. Random Forest, que promedia muchos árboles independientes, baja a 20,7, y los boosting (XGBoost, CatBoost y LightGBM) a 18,5 o 19. La búsqueda aleatoria de hiperparámetros, 30 iteraciones por modelo, no mejoró nada: el techo está en los datos y las features, no en el tuning. Las diferencias entre los mejores son de décimas; elegí XGBoost más LightGBM por simplicidad, porque comparten matriz de features y se entregan fácil.");
+  await img(s, "f4b_modelos_principales.png", 0.6, 1.75, 7.6, 4.2, "MAPE en validación cruzada por modelo");
+  [["27,3 %", "baseline: mediana de USD/m² por comuna y tipología"], ["20,7 %", "Random Forest: muchos árboles que votan"], ["18,5 %", "mejores boosting; el tuning no los mejoró"]].forEach(([n, l], i) => {
     const y = 1.85 + i * 1.5;
     txt(s, n, { x: 8.7, y, w: 4.0, h: 0.7, fontFace: HEAD, fontSize: 32, bold: true, color: i === 2 ? ORANGE : NAVY });
     txt(s, l, { x: 8.7, y: y + 0.7, w: 4.0, h: 0.6, fontSize: 14, color: GREY });
   });
-  txt(s, "En naranja, los dos modelos del promedio final. Entre los mejores, las diferencias son de décimas.", { x: 8.7, y: 6.1, w: 4.0, h: 0.7, fontSize: 12, color: GREY });
+  txt(s, "En naranja, los dos modelos del promedio final. Entre los mejores, las diferencias son de décimas. Otros modelos probados: Anexo A.", { x: 8.7, y: 6.1, w: 4.0, h: 0.7, fontSize: 12, color: GREY });
 
   // 10 · Modelo final
   s = slide("Modelo final: XGBoost + LightGBM promediados",
