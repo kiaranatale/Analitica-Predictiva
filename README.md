@@ -1,3 +1,16 @@
+# Análisis Predictivo – Trabajos de Kiara Natale
+
+Este repositorio tiene dos trabajos distintos. Cada uno tiene su propio README, código y datos:
+
+| Trabajo | Carpeta | Qué es |
+|---|---|---|
+| **Examen final** (individual) | [`examen-final/`](examen-final/) | Modelo de valuación de departamentos de CABA (XGBoost + LightGBM). Incluye presentación, `train_model.py` y `predict.py`. **Empezar por [`examen-final/README.md`](examen-final/README.md).** |
+| **Examen 3** (Kaggle `ap-2026-q-2`) | raíz del repositorio (`train.py`, `predict.py`, `src/`, `colab/`, `experimentos/`, `presentacion/`) | Clasificación de ítems de MercadoLibre como nuevos o usados. Descripción más abajo. |
+
+> Si buscás el **examen final**, todo está dentro de la carpeta [`examen-final/`](examen-final/). Los archivos `train.py`, `predict.py` y `presentacion/` de la raíz **no** son del examen final.
+
+---
+
 # Análisis Predictivo – Examen 3 (Kaggle `ap-2026-q-2`)
 
 Clasificación de ítems de MercadoLibre como **nuevos o usados** (métrica: accuracy).
